@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>B2 → C1 Weekly English Plan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Georgia', serif;
+      background: #0F0F0F;
+      min-height: 100vh;
+      color: #E8E4DC;
+    }
+    .day-btn { transition: all 0.2s ease; cursor: pointer; border: none; }
+    .day-btn:hover { transform: translateY(-2px); }
+    .task-card { transition: all 0.2s ease; }
+    .task-card:hover { transform: translateX(4px); }
+    .resource-link { opacity: 0.7; font-size: 0.78rem; text-decoration: underline; cursor: pointer; transition: opacity 0.2s; }
+    .resource-link:hover { opacity: 1; }
+    .check-btn { cursor: pointer; border: none; background: none; transition: all 0.2s; }
+    .check-btn:hover { transform: scale(1.1); }
+    .badge {
+      position: absolute; top: -6px; right: -6px;
+      border-radius: 50%; width: 14px; height: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.55rem; color: #0F0F0F; font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+
+  <script type="text/babel">
+    const { useState } = React;
+
+    const schedule = [
+      {
+        day: "Monday", theme: "Vocabulary Precision",
+        color: "#2D4A3E", accent: "#7EB99A", duration: "15–20 min",
+        goal: "Stop using the first word that comes to mind. Choose the right one.",
+        tasks: [
+          {
+            title: "Synonym Workout", time: "8 min",
+            description: "Pick one word you use often (e.g. 'important', 'big', 'get'). Find 5 near-synonyms using the Cambridge Dictionary online. Write one sentence for each to understand the difference.",
+            resource: "Cambridge Dictionary", link: "https://dictionary.cambridge.org"
+          },
+          {
+            title: "Collocation Practice", time: "7 min",
+            description: "Look up one of your topic words (agroforestry, design, simulate) in Linguee. Notice which verbs and adjectives native speakers pair with it. Write 3 example sentences.",
+            resource: "Linguee", link: "https://www.linguee.com"
+          },
+          {
+            title: "Writing micro-task", time: "5 min",
+            description: "Write 3 sentences about your day using one new word from each exercise. Focus on word choice, not length.",
+            resource: null, link: null
+          }
+        ]
+      },
+      {
+        day: "Tuesday", theme: "Complex Sentences",
+        color: "#3A2D4A", accent: "#B49ECC", duration: "15–20 min",
+        goal: "Add variety. Move beyond Subject + Verb + Object patterns.",
+        tasks: [
+          {
+            title: "Inversion & Emphasis", time: "8 min",
+            description: "Watch a 5-minute BBC Learning English grammar clip on advanced sentence structure (inversion, cleft sentences). Take notes on one structure you want to try.",
+            resource: "BBC Learning English", link: "https://www.bbc.co.uk/learningenglish"
+          },
+          {
+            title: "Sentence Rewriting", time: "7 min",
+            description: "Take 3 simple sentences you wrote this week. Rewrite each one using a more complex structure: a relative clause, a participle phrase, or an inversion.",
+            resource: null, link: null
+          },
+          {
+            title: "Read aloud", time: "5 min",
+            description: "Read your rewritten sentences out loud. Does it sound natural? If something sounds odd, check it on Grammarly or Ludwig.guru.",
+            resource: "Ludwig", link: "https://ludwig.guru"
+          }
+        ]
+      },
+      {
+        day: "Wednesday", theme: "Discourse & Flow",
+        color: "#4A3020", accent: "#D4956A", duration: "15–20 min",
+        goal: "Connect ideas smoothly. Sound like a writer, not a list-maker.",
+        tasks: [
+          {
+            title: "Connector Study", time: "7 min",
+            description: "Study one group of discourse markers: contrast (however, nevertheless, that said), addition (furthermore, what is more), or result (consequently, as a result). British Council has a free reference list.",
+            resource: "British Council", link: "https://learnenglish.britishcouncil.org/grammar/b2-c1-grammar"
+          },
+          {
+            title: "Paragraph Rewrite", time: "8 min",
+            description: "Take a paragraph you wrote recently (from any conversation or task). Rewrite it using at least 3 different discourse connectors. Compare the two versions.",
+            resource: null, link: null
+          },
+          {
+            title: "Spot it in the wild", time: "5 min",
+            description: "Read one short article on a topic you enjoy. Underline every discourse connector you find. This builds passive recognition into active use over time.",
+            resource: null, link: null
+          }
+        ]
+      },
+      {
+        day: "Thursday", theme: "Prepositions in Context",
+        color: "#1E3A4A", accent: "#6AB0CC", duration: "15–20 min",
+        goal: "Prepositions are learned in context, not in lists. Build habits.",
+        tasks: [
+          {
+            title: "Error Review", time: "5 min",
+            description: "Think back to any preposition correction you received this week. Write the correct phrase 5 times: 'participate in', 'interested in', 'based on'.",
+            resource: null, link: null
+          },
+          {
+            title: "Preposition Quiz", time: "8 min",
+            description: "Do one B2-level preposition exercise on Perfect English Grammar. Focus on verb + preposition and adjective + preposition combinations, not just location.",
+            resource: "Perfect English Grammar", link: "https://www.perfect-english-grammar.com/prepositions.html"
+          },
+          {
+            title: "Writing task", time: "7 min",
+            description: "Write 5 sentences about your teaching work or agroforestry project. Deliberately use 5 different verb+preposition combinations. Underline each one.",
+            resource: null, link: null
+          }
+        ]
+      },
+      {
+        day: "Friday", theme: "Reading for Acquisition",
+        color: "#3A3A20", accent: "#C8C86A", duration: "15–20 min",
+        goal: "Absorb C1-level language naturally through extensive reading.",
+        tasks: [
+          {
+            title: "Read something real", time: "10 min",
+            description: "Read one short article or opinion piece in English on a topic you care about (agriculture, education, design). The Guardian and BBC have excellent free content. Read for meaning first.",
+            resource: "The Guardian", link: "https://www.theguardian.com"
+          },
+          {
+            title: "Vocabulary harvest", time: "5 min",
+            description: "Go back through the article. Pick 3 words or phrases you didn't know or wouldn't have used yourself. Add them to a personal Quizlet deck with an example sentence.",
+            resource: "Quizlet", link: "https://quizlet.com"
+          },
+          {
+            title: "One sentence summary", time: "5 min",
+            description: "Summarise the article in exactly one complex sentence. Use a discourse connector, a relative clause, or a participle phrase.",
+            resource: null, link: null
+          }
+        ]
+      },
+      {
+        day: "Saturday", theme: "Writing Practice",
+        color: "#4A2030", accent: "#CC6A85", duration: "15–20 min",
+        goal: "Apply everything from the week in one short, focused writing task.",
+        tasks: [
+          {
+            title: "Short writing task", time: "15 min",
+            description: "Write a 100–150 word paragraph on one of these rotating topics: (1) Describe a teaching challenge and how you solved it. (2) Explain one principle of syntropic agroforestry to someone who has never heard of it. (3) Give your opinion on a language learning method.",
+            resource: null, link: null
+          },
+          {
+            title: "Self-editing pass", time: "5 min",
+            description: "Read it once for flow. Then read it again only looking for prepositions and sentence variety. Make 2–3 small improvements. Paste into Grammarly for a final check.",
+            resource: "Grammarly", link: "https://www.grammarly.com"
+          }
+        ]
+      },
+      {
+        day: "Sunday", theme: "Review & Consolidation",
+        color: "#203040", accent: "#6A9ECC", duration: "15 min",
+        goal: "Cement what you learned. Short review beats long cramming.",
+        tasks: [
+          {
+            title: "Quizlet review", time: "5 min",
+            description: "Review your vocabulary deck from the week. Use the 'Learn' mode, not just flashcards. Aim to recall meaning without looking.",
+            resource: "Quizlet", link: "https://quizlet.com"
+          },
+          {
+            title: "Weekly reflection", time: "5 min",
+            description: "Write 3 sentences answering: What was the hardest thing this week? What new word or structure do I want to use more? What will I focus on next week?",
+            resource: null, link: null
+          },
+          {
+            title: "Plan ahead", time: "5 min",
+            description: "Look at next week's writing topic (rotate through the 3 Saturday options). Think about vocabulary you might need and look up 2–3 words in advance.",
+            resource: null, link: null
+          }
+        ]
+      }
+    ];
+
+    function App() {
+      const [activeDay, setActiveDay] = useState(0);
+      const [completedTasks, setCompletedTasks] = useState({});
+      const day = schedule[activeDay];
+
+      const toggleTask = (dayIdx, taskIdx) => {
+        const key = `${dayIdx}-${taskIdx}`;
+        setCompletedTasks(prev => ({ ...prev, [key]: !prev[key] }));
+      };
+
+      const dayCompleted = (dayIdx) => {
+        return schedule[dayIdx].tasks.every((_, i) => completedTasks[`${dayIdx}-${i}`]);
+      };
+
+      return (
+        <div style={{ fontFamily: "'Georgia', serif", background: "#0F0F0F", minHeight: "100vh", color: "#E8E4DC" }}>
+
+          {/* Header */}
+          <div style={{ padding: "48px 32px 32px", borderBottom: "1px solid #2A2A2A", background: "linear-gradient(180deg, #1A1A1A 0%, #0F0F0F 100%)" }}>
+            <div style={{ maxWidth: 780, margin: "0 auto" }}>
+              <p style={{ fontFamily: "'Source Serif 4', serif", fontSize: "0.72rem", letterSpacing: "0.2em", textTransform: "uppercase", color: "#888", marginBottom: 12 }}>B2 → C1 · Weekly English Plan</p>
+              <h1 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(2rem, 5vw, 3.2rem)", fontWeight: 700, lineHeight: 1.1, color: "#F0EBE0" }}>Your Path to<br /><em>Natural English</em></h1>
+              <p style={{ fontFamily: "'Source Serif 4', serif", fontSize: "0.9rem", color: "#888", marginTop: 16, maxWidth: 520, lineHeight: 1.7 }}>15–20 minutes daily. Free resources. Five focus areas. One level up.</p>
+            </div>
+          </div>
+
+          {/* Day selector */}
+          <div style={{ padding: "24px 32px", borderBottom: "1px solid #1E1E1E", overflowX: "auto" }}>
+            <div style={{ maxWidth: 780, margin: "0 auto", display: "flex", gap: 8 }}>
+              {schedule.map((d, i) => (
+                <button key={i} className="day-btn" onClick={() => setActiveDay(i)} style={{
+                  padding: "10px 16px", borderRadius: 4,
+                  background: activeDay === i ? d.color : "#1A1A1A",
+                  border: activeDay === i ? `1px solid ${d.accent}` : "1px solid #2A2A2A",
+                  color: activeDay === i ? "#F0EBE0" : "#666",
+                  fontFamily: "'Source Serif 4', serif", fontSize: "0.78rem",
+                  letterSpacing: "0.05em", position: "relative", minWidth: 90
+                }}>
+                  {dayCompleted(i) && <span className="badge" style={{ background: d.accent }}>✓</span>}
+                  <div style={{ fontWeight: 600 }}>{d.day.slice(0, 3)}</div>
+                  <div style={{ fontSize: "0.65rem", opacity: 0.7, marginTop: 2 }}>{d.theme.split(" ")[0]}</div>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Day content */}
+          <div style={{ maxWidth: 780, margin: "0 auto", padding: "40px 32px 64px" }}>
+            <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 32, flexWrap: "wrap", gap: 16 }}>
+              <div>
+                <div style={{ display: "inline-block", background: day.color, border: `1px solid ${day.accent}`, borderRadius: 3, padding: "4px 12px", fontSize: "0.7rem", letterSpacing: "0.15em", textTransform: "uppercase", color: day.accent, fontFamily: "'Source Serif 4', serif", marginBottom: 12 }}>{day.day} · {day.duration}</div>
+                <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.5rem, 4vw, 2.2rem)", color: "#F0EBE0", lineHeight: 1.2 }}>{day.theme}</h2>
+              </div>
+            </div>
+
+            <div style={{ borderLeft: `3px solid ${day.accent}`, paddingLeft: 20, marginBottom: 36 }}>
+              <p style={{ fontFamily: "'Playfair Display', serif", fontSize: "1rem", fontStyle: "italic", color: "#C0B8A8", lineHeight: 1.7 }}>"{day.goal}"</p>
+            </div>
+
+            <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+              {day.tasks.map((task, i) => {
+                const key = `${activeDay}-${i}`;
+                const done = completedTasks[key];
+                return (
+                  <div key={i} className="task-card" style={{
+                    background: done ? "#1A1A1A" : "#161616",
+                    border: done ? `1px solid ${day.accent}40` : "1px solid #222",
+                    borderRadius: 8, padding: "20px 24px",
+                    display: "flex", gap: 16, alignItems: "flex-start",
+                    opacity: done ? 0.7 : 1
+                  }}>
+                    <button className="check-btn" onClick={() => toggleTask(activeDay, i)} style={{
+                      width: 28, height: 28, borderRadius: "50%",
+                      border: `2px solid ${done ? day.accent : "#333"}`,
+                      background: done ? day.accent : "transparent",
+                      color: done ? "#0F0F0F" : "transparent",
+                      fontSize: "0.75rem", flexShrink: 0, marginTop: 2
+                    }}>✓</button>
+                    <div style={{ flex: 1 }}>
+                      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", flexWrap: "wrap", gap: 8, marginBottom: 8 }}>
+                        <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: "1rem", color: done ? "#666" : "#F0EBE0", textDecoration: done ? "line-through" : "none" }}>{task.title}</h3>
+                        <span style={{ fontFamily: "'Source Serif 4', serif", fontSize: "0.7rem", color: day.accent, letterSpacing: "0.1em", background: `${day.color}88`, padding: "2px 8px", borderRadius: 3 }}>{task.time}</span>
+                      </div>
+                      <p style={{ fontFamily: "'Source Serif 4', serif", fontSize: "0.88rem", color: "#999", lineHeight: 1.75 }}>{task.description}</p>
+                      {task.resource && (
+                        <div style={{ marginTop: 10 }}>
+                          <a className="resource-link" href={task.link} target="_blank" rel="noopener noreferrer" style={{ color: day.accent }}>→ {task.resource}</a>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Progress bar */}
+            <div style={{ marginTop: 48, paddingTop: 32, borderTop: "1px solid #1E1E1E" }}>
+              <p style={{ fontFamily: "'Source Serif 4', serif", fontSize: "0.72rem", letterSpacing: "0.15em", textTransform: "uppercase", color: "#555", marginBottom: 16 }}>Weekly progress</p>
+              <div style={{ display: "flex", gap: 8 }}>
+                {schedule.map((d, i) => {
+                  const total = d.tasks.length;
+                  const done = d.tasks.filter((_, ti) => completedTasks[`${i}-${ti}`]).length;
+                  const pct = total > 0 ? (done / total) * 100 : 0;
+                  return (
+                    <div key={i} style={{ flex: 1, cursor: "pointer" }} onClick={() => setActiveDay(i)}>
+                      <div style={{ height: 4, background: "#1E1E1E", borderRadius: 2, overflow: "hidden" }}>
+                        <div style={{ height: "100%", width: `${pct}%`, background: d.accent, borderRadius: 2, transition: "width 0.3s ease" }} />
+                      </div>
+                      <p style={{ fontFamily: "'Source Serif 4', serif", fontSize: "0.6rem", color: activeDay === i ? d.accent : "#444", marginTop: 6, textAlign: "center" }}>{d.day.slice(0, 3)}</p>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
+</body>
+</html>
